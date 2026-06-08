@@ -36,28 +36,22 @@ class _TelaLogado extends State<TelaLogado> {
   Widget build(BuildContext context) {
     final titles = ['Lista de Usuários', 'Perfil'];
     final pages = [
-      Column(
-        children: [
-          SizedBox(height: 30),
-          Expanded(
-            child: ListView.builder(
-              itemCount: _usuarios.length,
-              itemBuilder: (context, index) {
-                final usuario = _usuarios[index];
-                return ListTile(
-                  title: Text(
-                    usuario.login,
-                    style: GoogleFonts.lato(fontWeight: FontWeight.bold),
-                  ),
-                  subtitle: Text(
-                    usuario.email,
-                    style: GoogleFonts.lato(),
-                  ),
-                );
-              },
+      ListView.builder(
+        padding: EdgeInsets.only(top: 30),
+        itemCount: _usuarios.length,
+        itemBuilder: (context, index) {
+          final usuario = _usuarios[index];
+          return ListTile(
+            title: Text(
+              usuario.login,
+              style: GoogleFonts.lato(fontWeight: FontWeight.bold),
             ),
-          ),
-        ],
+            subtitle: Text(
+              usuario.email,
+              style: GoogleFonts.lato(),
+            ),
+          );
+        },
       ),
       TelaPerfil(usuario: widget.usuarioLogado),
     ];
